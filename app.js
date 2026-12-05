@@ -450,7 +450,7 @@ function hub(){
  h+=accCard("pf:sp_c","💼 Espace entreprise",spaceOn("company")?"Actif":"Non activé",false,spaceOn("company")?`<p class="note" style="margin-top:0">Ta société : <b>${esc(MYCO)}</b>.</p><div class="btns"><button class="btn ghost" data-a="spset" data-s="company" data-on="0">Désactiver l’espace entreprise</button></div>`:`<p class="note" style="margin-top:0">Pour une société qui cherche des chauffeurs : transport du personnel, livraisons, missions régulières.</p><label for="co_name">Nom de ta société</label><input id="co_name" maxlength="100" placeholder="Ex. Société Kouassi SARL" value="${esc(MYCO)}"><div class="btns"><button class="btn sun" data-a="cmpact">Activer l’espace entreprise</button></div>`);
  if(mems.length)h+=accCard("hub:esp","🏢 Mes entreprises",mems.length+"",mems.length>1||mems.some(m=>m.status==="pending"),mems.map(m=>`<div class="row"><span><b>${esc((m.business_accounts||{}).name||"")}</b><br><span class="note" style="margin:0">${RN[m.role]} · Code ${esc((m.business_accounts||{}).code||"")}</span></span><span class="col">${tag(m.status==="active"?["t-ok","Actif"]:m.status==="pending"?["t-warn","En attente"]:["t-bad","Refusé"])}${m.status==="active"&&m.business_id!==bid?`<button class="btn ghost sm" data-a="sw" data-v="${m.business_id}">Ouvrir</button>`:""}</span></div>`).join(""));
  return h}
-const APP_VER="v44";
+const APP_VER="v45";
 const SUPPORT=Object.assign({whatsapp:"",phone:"",email:"",hours:""},(typeof TM_CONFIG!=="undefined"&&TM_CONFIG.support)||{});
 const li=a=>`<ol style="margin:6px 0 0 18px;padding:0">${a.map(x=>`<li style="margin:5px 0">${x}</li>`).join("")}</ol>`;
 const GUIDE={
@@ -526,7 +526,7 @@ function conversation(){
 function plus(){
  const g=(t,L)=>L.length?`<h4 class="sec">${t}</h4>`+L.map(x=>`<button class="menu" data-a="${x[2]==="hub"?"hub":"tab"}" data-v="${x[2]}"><span>${x[0]} ${x[1]}</span><span>›</span></button>`).join(""):"";
  const aide=[["📘","Guide d’utilisation","gd"],["🎧","Contact service client","ct"],["ℹ️","À propos","ap"]];
- const cp=[["🔔","Notifications"+(unr()?" ("+unr()+")":""),"nt"],["👤","Profil et sécurité","pf"]].concat(isPA?[["🧩","Mes espaces","hub"]]:[]);
+ const cp=[["👤","Profil et sécurité","pf"]].concat(isPA?[["🧩","Mes espaces","hub"]]:[]);
  return `<div class="card">${g("Aide",aide)}${g("Mon compte",cp)}</div>`}
 
 function flotte(){
